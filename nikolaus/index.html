@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nikolaus für Sabrina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: zärtlich, verspielt, persönlich – ein Brief von Tobi.
+   IDEA: der Nikolausstiefel vor der Tür in der Nacht zum 6. Dezember.
+   PICTURE: großer roter Stiefel im Schnee, aus dem ein Päckchen lugt; Schneefall.
+   COLOUR+TYPE: Nachtpflaume, Nikolausrot, Schneeweiß, Kerzenlicht; Fraunces + Nunito Sans.
+   LAYOUT: eine Szene pro Bildschirm: Countdown → Stiefel öffnen → Geschenk. */
+:root{color-scheme:light dark;--bg:light-dark(#2a1838,#170d21);--bg2:light-dark(#3a2150,#24132f);--ink:#fbf6ef;--soft:#d9cde6;--red:#d7263d;--red2:#9c1428;--snow:#fbf6ef;--candle:#ffd9a3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg));color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;min-height:100dvh}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--candle);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.scene{position:relative;z-index:1;min-height:100dvh;display:grid;place-items:center;padding:max(clamp(24px,5vw,56px),env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right)) max(clamp(24px,5vw,56px),env(safe-area-inset-bottom)) max(5vw,16px,env(safe-area-inset-left))}
+.wrap{width:100%;max-width:720px;display:grid;gap:clamp(18px,3vw,28px);justify-items:center;text-align:center}
+.hi{font-size:15px;color:var(--soft);margin:0}
+h1{font-size:clamp(34px,7vw,52px)}
+.stage{width:min(100%,360px);aspect-ratio:1/1;position:relative}
+.stage svg{width:100%;height:100%;overflow:visible}
+#gift{transition:transform .9s cubic-bezier(.2,1.4,.4,1)}
+.open #gift{transform:translateY(-120px) rotate(-6deg)}
+.boot{transform-origin:180px 330px}
+.wiggle .boot{animation:wig 1.6s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(0)}8%{transform:rotate(-3deg)}16%{transform:rotate(3deg)}24%{transform:rotate(0)}}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(100%,480px)}
+.unit{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 6px 10px}
+.unit b{display:block;font:700 clamp(30px,8vw,48px)/1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}
+.unit span{font-size:13px;color:var(--soft)}
+.note{color:var(--soft);max-width:46ch;margin:0}
+.cta{background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 28px;min-height:48px;font-weight:700;box-shadow:0 6px 0 var(--red2);transition:transform .15s}
+.cta:active{transform:translateY(3px);box-shadow:0 3px 0 var(--red2)}
+.cta[hidden]{display:none}
+</style>
+<main class="scene" id="s1">
+  <div class="wrap" id="wrap">
+    <p class="hi" id="hi">Psst, Sabrina …</p>
+    <h1 id="title">Der Nikolaus ist schon unterwegs</h1>
+    <div class="stage" id="stage" aria-hidden="true">
+      <svg viewBox="0 0 360 360">
+        <defs>
+          <linearGradient id="bt" x1="0" x2="1"><stop offset="0" stop-color="#e83a4f"/><stop offset="1" stop-color="#a5162b"/></linearGradient>
+          <linearGradient id="pk" x1="0" x2="1"><stop offset="0" stop-color="#ffe4bd"/><stop offset="1" stop-color="#f0bf7c"/></linearGradient>
+          <radialGradient id="glow"><stop offset="0" stop-color="#ffd9a3" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9a3" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="180" cy="170" r="170" fill="url(#glow)"/>
+        <ellipse cx="180" cy="336" rx="150" ry="16" fill="#fbf6ef" opacity=".9"/>
+        <g id="gift">
+          <rect x="128" y="58" width="104" height="86" rx="8" fill="url(#pk)"/>
+          <rect x="172" y="58" width="16" height="86" fill="#d7263d"/>
+          <rect x="128" y="92" width="104" height="14" fill="#d7263d"/>
+          <path d="M180 58c-24-30-52-14-38 2 8 8 26 4 38-2zM180 58c24-30 52-14 38 2-8 8-26 4-38-2z" fill="#d7263d"/>
+        </g>
+        <g class="boot">
+          <path d="M112 120h120v150c0 8 4 14 12 18l58 22c18 7 18 30-6 30H124c-8 0-12-4-12-12z" fill="url(#bt)"/>
+          <path d="M112 270h120c0 8 4 14 12 18l58 22c10 4 14 12 12 20H112z" fill="#7d1022" opacity=".35"/>
+          <rect x="100" y="104" width="144" height="34" rx="17" fill="#fbf6ef"/>
+          <circle cx="122" cy="121" r="6" fill="#e8dfd3"/><circle cx="160" cy="116" r="5" fill="#e8dfd3"/><circle cx="204" cy="124" r="6" fill="#e8dfd3"/><circle cx="232" cy="117" r="4" fill="#e8dfd3"/>
+          <path d="M126 150v110" stroke="#fff" stroke-opacity=".22" stroke-width="8" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+    <div class="clock" id="clock" role="timer" aria-live="off">
+      <div class="unit"><b id="d">0</b><span>Tage</span></div>
+      <div class="unit"><b id="h">00</b><span>Stunden</span></div>
+      <div class="unit"><b id="m">00</b><span>Minuten</span></div>
+      <div class="unit"><b id="s">00</b><span>Sekunden</span></div>
+    </div>
+    <p class="note" id="note">Stell deinen Stiefel vor die Tür. Wenn die Zeit abgelaufen ist, darfst du nachsehen, was drin ist.</p>
+    <button class="cta" id="openBtn" hidden>Stiefel ausleeren</button>
+  </div>
+</main>
+
+<style>
+.reveal{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:rgba(15,8,22,.72);opacity:0;pointer-events:none;transition:opacity .5s}
+.reveal.on{opacity:1;pointer-events:auto}
+.card{width:min(100%,560px);max-height:calc(100dvh - 40px);overflow:auto;background:var(--snow);color:#2a1838;border-radius:22px;padding:clamp(24px,5vw,40px);box-shadow:0 30px 80px rgba(0,0,0,.45);transform:translateY(30px) scale(.96);transition:transform .6s cubic-bezier(.2,1.3,.4,1);text-align:left;position:relative}
+.on .card{transform:none}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:10px;border-radius:22px 22px 0 0;background:repeating-linear-gradient(45deg,var(--red) 0 14px,#fff 14px 28px)}
+.card small{display:block;color:#7a5a8a;font-size:14px;margin-bottom:8px}
+.card h2{font-size:clamp(30px,6vw,42px);color:var(--red2);margin-bottom:14px}
+.gimg{width:100%;border-radius:14px;margin:6px 0 16px;display:block}
+.card p{margin:0 0 14px;max-width:62ch}
+.sig{font-family:Fraunces,Georgia,serif;font-size:22px;color:var(--red2);margin-top:18px}
+.voucher{border:2px dashed var(--red);border-radius:14px;padding:14px 16px;margin:16px 0;background:#fff}
+.voucher b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px}
+.close{margin-top:10px;background:transparent;border:1px solid #c9b8d6;color:#2a1838;border-radius:999px;padding:10px 20px;min-height:44px}
+</style>
+<div class="reveal" id="reveal" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <article class="card">
+    <small id="gKicker"></small>
+    <h2 id="gTitle"></h2>
+    <img class="gimg" id="gImg" alt="" hidden>
+    <div id="gText"></div>
+    <div class="voucher" id="gVoucher" hidden><b id="gVTitle"></b><span id="gVText"></span></div>
+    <p class="sig" id="gSig"></p>
+    <button class="close" id="closeBtn">Nochmal den Stiefel ansehen</button>
+  </article>
+</div>
+
+<canvas id="snow"></canvas>
+
+<script>
+{
+/* ===== HIER ANPASSEN ===== */
+const CONFIG = {
+  // Wann darf Sabrina auspacken? (Ortszeit, Jahr, Monat 1-12, Tag, Stunde, Minute)
+  ziel: [2026, 12, 6, 7, 0],
+  geschenk: {
+    kicker: "Vom Nikolaus (und ein bisschen von mir)",
+    titel: "Dein Nikolausgeschenk",
+    // Absätze des Briefs – einfach Text austauschen
+    text: [
+      "Liebe Sabrina,",
+      "du kümmerst dich jeden Tag um alle anderen. Heute ist mal nur für dich.",
+      "Hier steht gleich, was der Nikolaus dir in den Stiefel gelegt hat."
+    ],
+    // Optional: Gutschein-Kasten (auf null setzen, wenn nicht gebraucht)
+    gutschein: { titel: "Gutschein", text: "Einlösbar, wann immer du magst." },
+    // Optional: Bild als data:-URL (z. B. ein Foto des Geschenks), sonst null
+    bild: null,
+    gruss: "Dein Tobi"
+  }
+};
+/* ========================= */
+
+const $ = id => document.getElementById(id);
+const [Y,M,D,h,mi] = CONFIG.ziel;
+const target = new Date(Y, M-1, D, h, mi, 0).getTime();
+const preview = location.hash === "#vorschau";
+const pad = n => String(n).padStart(2,"0");
+let done = false, timer;
+
+function tick(){
+  const left = preview ? 0 : target - Date.now();
+  if (left <= 0){ finish(); return; }
+  const t = Math.floor(left/1000);
+  $("d").textContent = Math.floor(t/86400);
+  $("h").textContent = pad(Math.floor(t%86400/3600));
+  $("m").textContent = pad(Math.floor(t%3600/60));
+  $("s").textContent = pad(t%60);
+}
+function finish(){
+  if (done) return; done = true; clearInterval(timer);
+  ["d","h","m","s"].forEach(k => $(k).textContent = k==="d" ? "0" : "00");
+  $("clock").hidden = true;
+  $("hi").textContent = "Guten Morgen, Sabrina!";
+  $("title").textContent = "Der Nikolaus war da";
+  $("note").textContent = "In deinem Stiefel steckt etwas. Na los, schau nach.";
+  $("openBtn").hidden = false;
+  $("stage").classList.add("wiggle");
+}
+function fill(){
+  const g = CONFIG.geschenk;
+  $("gKicker").textContent = g.kicker || "";
+  $("gTitle").textContent = g.titel;
+  $("gText").innerHTML = "";
+  (g.text||[]).forEach(t => { const p = document.createElement("p"); p.textContent = t; $("gText").appendChild(p); });
+  if (g.gutschein){ $("gVoucher").hidden = false; $("gVTitle").textContent = g.gutschein.titel; $("gVText").textContent = g.gutschein.text; }
+  if (g.bild){ $("gImg").src = g.bild; $("gImg").hidden = false; }
+  $("gSig").textContent = g.gruss || "";
+}
+$("openBtn").addEventListener("click", () => {
+  $("stage").classList.remove("wiggle");
+  $("stage").classList.add("open");
+  $("openBtn").hidden = true;
+  burst = 160;
+  setTimeout(() => { $("reveal").classList.add("on"); $("closeBtn").focus(); }, 950);
+});
+$("closeBtn").addEventListener("click", () => {
+  $("reveal").classList.remove("on");
+  $("openBtn").hidden = false;
+  $("openBtn").textContent = "Geschenk nochmal ansehen";
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("closeBtn").click(); });
+
+fill(); tick(); timer = setInterval(tick, 1000);
+
+/* Schneefall */
+const cv = $("snow"), cx = cv.getContext("2d");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W = 0, H = 0, flakes = [], burst = 0;
+function size(){ const r = devicePixelRatio||1; W = innerWidth; H = innerHeight; cv.width = W*r; cv.height = H*r; cx.setTransform(r,0,0,r,0,0); }
+const make = (top) => ({x:Math.random()*W, y: top ? -10 : Math.random()*H, r:1+Math.random()*2.6, v:.4+Math.random()*1.1, w:Math.random()*6.28, red:false});
+size(); addEventListener("resize", size);
+for (let i=0;i<Math.min(140, W/6);i++) flakes.push(make(false));
+function frame(){
+  cx.clearRect(0,0,W,H);
+  if (burst > 0){ for (let i=0;i<8;i++){ const f = make(true); f.x = W/2 + (Math.random()-.5)*W*.6; f.y = H*.35; f.v = -2-Math.random()*3; f.red = Math.random()<.5; f.r = 3+Math.random()*3; flakes.push(f);} burst -= 8; }
+  for (const f of flakes){
+    f.w += .02; f.v += f.v < .5 ? .06 : 0; f.y += f.v; f.x += Math.sin(f.w)*.5;
+    cx.fillStyle = f.red ? "rgba(215,38,61,.9)" : "rgba(251,246,239,.85)";
+    cx.beginPath(); cx.arc(f.x,f.y,f.r,0,6.283); cx.fill();
+  }
+  flakes = flakes.filter(f => f.y < H+10 || !f.red).map(f => (f.y > H+10 ? make(true) : f));
+  requestAnimationFrame(frame);
+}
+if (!still) frame();
+}
+</script>
+</body>
+</html>
